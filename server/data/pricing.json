@@ -1,0 +1,67 @@
+[
+  {
+    "id": "tier-1",
+    "name": "Departmental Foundation",
+    "tagline": "Focused Scale for Independent Business Units",
+    "badge": "Focused Scale",
+    "price": "Custom Scope",
+    "interval": "Annual Engagement",
+    "targetAudience": "Single business units coordinating discrete operational workflows.",
+    "latency": "< 15ms Regional",
+    "concurrency": "Standard Tier (10,000 req/s)",
+    "governance": "Role-Based Access (RBAC) & Single IdP",
+    "deployment": "Single-Cluster Dedicated VPC / SaaS",
+    "features": [
+      "Core Operations Platform workflow routing",
+      "Automated handoff & task tracking",
+      "Standard telemetry dashboard & export",
+      "Single Identity Provider (IdP) integration",
+      "Business hours SLA support (99.9%)"
+    ],
+    "status": "Active"
+  },
+  {
+    "id": "tier-2",
+    "name": "Cross-Enterprise Operations",
+    "tagline": "Multi-Department Scale with Live Telemetry",
+    "badge": "Most Popular",
+    "price": "Custom Scope",
+    "interval": "Annual Engagement",
+    "targetAudience": "Multi-department enterprises synchronizing operations and cloud toolchains.",
+    "latency": "< 6ms Multi-Region",
+    "concurrency": "High Concurrency Active-Active (50,000 req/s)",
+    "governance": "Zero-Trust Token Enforced & SOC2 Audit",
+    "deployment": "Multi-Region High Availability Cluster",
+    "features": [
+      "Everything in Departmental Foundation",
+      "Cross-functional automated pipeline coordination",
+      "Real-time streaming telemetry with anomaly flags",
+      "Enterprise Vector Mesh gateway access",
+      "Dedicated Customer Success Architect",
+      "24/7 mission-critical SLA (99.99%)"
+    ],
+    "status": "Active"
+  },
+  {
+    "id": "tier-3",
+    "name": "Global Distributed Grid",
+    "tagline": "Mission-Critical Scale for Sovereign Enterprises",
+    "badge": "Mission-Critical",
+    "price": "Custom Scope",
+    "interval": "Multi-Year Contract",
+    "targetAudience": "Multinational or sovereign entities requiring air-gapped support & custom protocol bridges.",
+    "latency": "Sub-millisecond Edge Mesh",
+    "concurrency": "Federated Global Mesh (Unlimited)",
+    "governance": "Cryptographic Audit Trails & GxP/FedRAMP",
+    "deployment": "Sovereign Cloud / Hybrid On-Premises Enclave",
+    "features": [
+      "Everything in Cross-Enterprise Operations",
+      "Air-gapped and hybrid on-premises deployments",
+      "Sovereign cryptographic sentry & HSM keys",
+      "Custom ERP & proprietary protocol bridges",
+      "Direct engineering team escalation channel",
+      "Financial penalty-backed 99.999% SLA"
+    ],
+    "status": "Active"
+  }
+]

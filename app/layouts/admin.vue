@@ -1,5 +1,5 @@
 <template>
-  <div class="h-screen h-dvh overflow-hidden bg-[#0b0f14] text-slate-100 flex relative">
+  <div class="h-screen h-dvh overflow-hidden bg-[#07070b] text-slate-100 flex relative font-sans">
     <!-- Desktop Sidebar (Hidden on mobile, flex column on lg+) -->
     <div class="hidden lg:flex lg:flex-col lg:h-full lg:shrink-0 z-20">
       <AdminSidebar />
@@ -15,19 +15,19 @@
       >
         <!-- Backdrop -->
         <div
-          class="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"
+          class="fixed inset-0 bg-black/75 transition-opacity"
           @click="closeMobileNav"
         />
 
         <!-- Sliding Panel -->
-        <div class="fixed inset-y-0 left-0 w-[260px] max-w-full bg-[#080c10] shadow-2xl z-10 flex flex-col h-full">
+        <div class="fixed inset-y-0 left-0 w-[260px] max-w-full bg-[#0b0f14] shadow-2xl z-10 flex flex-col h-full border-r border-white/10">
           <AdminSidebar :is-mobile="true" />
         </div>
       </div>
     </Teleport>
 
     <!-- Main Content Workspace -->
-    <div class="flex-1 min-w-0 flex flex-col h-full bg-tech-grid">
+    <div class="flex-1 min-w-0 flex flex-col h-full bg-[#07070b]">
       <!-- Fixed Top Header -->
       <AdminHeader />
 
@@ -41,14 +41,17 @@
         </div>
 
         <!-- Minimal Admin Footer -->
-        <footer class="mt-auto border-t border-border/60 py-4 px-6 text-center text-xs text-slate-400 bg-[#080c10]/40 shrink-0">
+        <footer class="mt-auto border-t border-white/10 py-4 px-6 text-center text-xs text-slate-400 bg-[#0b0f14]/80 shrink-0">
           <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>KavoraX Global Private Limited — Internal Administration Console</span>
-            <span class="font-mono text-[11px] text-slate-400">Strict TypeScript · Nuxt 4 · Tailwind CSS</span>
+            <span class="text-slate-400">KavoraX Global Private Limited — Enterprise Management Console</span>
+            <span class="text-xs text-slate-400 font-mono">Enterprise SaaS · Nuxt 4 · Spring Boot</span>
           </div>
         </footer>
       </main>
     </div>
+
+    <!-- Global Toast Container -->
+    <AdminToastContainer />
   </div>
 </template>
 
@@ -57,6 +60,7 @@ import { ref, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import AdminSidebar from '~/components/admin/layout/AdminSidebar.vue'
 import AdminHeader from '~/components/admin/layout/AdminHeader.vue'
+import AdminToastContainer from '~/components/admin/shared/AdminToastContainer.vue'
 import { useAdminNav } from '~/composables/useAdminNav'
 
 const { isMobileNavOpen, closeMobileNav } = useAdminNav()

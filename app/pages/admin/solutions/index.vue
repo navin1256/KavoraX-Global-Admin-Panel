@@ -3,60 +3,50 @@
     <!-- Header -->
     <AdminPageHeader
       title="Solutions"
-      description="Configure enterprise solution architectures, use cases, and capability frameworks."
+      description="Configure enterprise solution architectures, target sectors, and deployment blueprints."
     >
       <template #badge>
-        <span class="text-xs font-mono text-slate-400 border border-slate-800 px-2 py-0.5 rounded bg-slate-900/60">
-          {{ filteredSolutions.length }} Active Blueprints
+        <span class="text-xs font-mono text-white/70 border border-white/10 px-2.5 py-0.5 rounded-full bg-white/5 tabular-nums">
+          {{ solutions.length }} Architectures
         </span>
       </template>
 
       <template #actions>
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-slate-950 transition-colors shadow-sm"
-          @click="showNotification('Solution blueprint builder ready for Phase 2 API connection.')"
+          class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#10b981] hover:bg-[#059669] text-[#07070b] transition-colors shadow-[0_2px_10px_rgba(16,185,129,0.25)]"
+          @click="openAddModal"
         >
           <Plus class="w-3.5 h-3.5" />
-          <span>New Blueprint</span>
+          <span>New Solution</span>
         </button>
       </template>
     </AdminPageHeader>
 
-    <!-- Notification Toast -->
-    <div
-      v-if="actionNotice"
-      class="p-3 rounded-md border border-emerald-800/60 bg-emerald-950/40 text-xs text-emerald-300 flex items-center justify-between"
-    >
-      <div class="flex items-center gap-2">
-        <CheckCircle2 class="w-4 h-4 text-emerald-400 flex-shrink-0" />
-        <span>{{ actionNotice }}</span>
-      </div>
-      <button
-        type="button"
-        class="text-emerald-400 hover:text-emerald-200"
-        @click="actionNotice = ''"
-      >
-        <X class="w-4 h-4" />
-      </button>
-    </div>
-
     <!-- Search & Filter Controls -->
-    <div class="p-4 rounded-lg border border-border bg-[#0f161f] flex flex-col sm:flex-row gap-3 items-center justify-between">
-      <div class="relative w-full sm:w-72">
+    <div class="rounded-xl border border-white/[0.08] bg-[#0c141e] p-3.5 font-sans flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div class="relative flex-1 max-w-md">
         <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
           v-model="searchQuery"
           type="text"
-          placeholder="Search solutions by title or sector..."
-          class="w-full pl-9 pr-3 py-1.5 rounded-md text-xs bg-[#080c10] border border-border text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          placeholder="Search solutions by title, sector, or slug..."
+          class="w-full pl-9 pr-8 py-2 rounded-lg text-xs bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60 transition-colors"
         />
+        <button
+          v-if="searchQuery"
+          type="button"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-0.5"
+          @click="searchQuery = ''"
+        >
+          <X class="w-3.5 h-3.5" />
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 w-full sm:w-auto">
+      <div class="flex flex-wrap items-center gap-2 justify-start md:justify-end">
         <select
           v-model="selectedDeployment"
-          class="px-2.5 py-1.5 rounded-md text-xs bg-[#080c10] border border-border text-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          class="px-3 py-2 rounded-lg text-xs bg-[#07070b] border border-white/10 text-slate-200 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60 transition-colors cursor-pointer"
         >
           <option value="All">All Deployments</option>
           <option value="Dedicated Cloud">Dedicated Cloud</option>
@@ -67,85 +57,103 @@
 
         <select
           v-model="selectedStatus"
-          class="px-2.5 py-1.5 rounded-md text-xs bg-[#080c10] border border-border text-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          class="px-3 py-2 rounded-lg text-xs bg-[#07070b] border border-white/10 text-slate-200 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60 transition-colors cursor-pointer"
         >
           <option value="All">All Statuses</option>
           <option value="Active">Active</option>
           <option value="Draft">Draft</option>
           <option value="In Review">In Review</option>
         </select>
+
+        <button
+          v-if="searchQuery || selectedDeployment !== 'All' || selectedStatus !== 'All'"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+          title="Reset search and filters"
+          @click="resetFilters"
+        >
+          <RotateCcw class="w-3.5 h-3.5 text-slate-400" />
+          <span>Reset</span>
+        </button>
       </div>
     </div>
 
     <!-- Solutions Data Table -->
-    <div class="rounded-lg border border-border bg-[#0f161f] overflow-hidden">
+    <div class="rounded-2xl border border-white/[0.08] bg-[#0c141e] overflow-hidden font-sans">
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-[#080c10]/80 border-b border-border text-slate-400 font-mono uppercase text-[11px]">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-[#07070b] border-b border-white/[0.08] text-white/60 uppercase text-[11px] font-semibold tracking-wider font-sans not-italic">
             <tr>
-              <th scope="col" class="py-3 px-4">Solution Title & Slug</th>
-              <th scope="col" class="py-3 px-4">Target Sector</th>
-              <th scope="col" class="py-3 px-4">Deployment Model</th>
-              <th scope="col" class="py-3 px-4">Status</th>
-              <th scope="col" class="py-3 px-4">Last Modified</th>
-              <th scope="col" class="py-3 px-4 text-right">Actions</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[260px]">Solution Title & Slug</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[160px]">Target Sector</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[140px]">Deployment Model</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[120px]">Status</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[120px]">Last Modified</th>
+              <th scope="col" class="py-3.5 px-4 text-right min-w-[100px]">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-border/60">
+          <tbody class="divide-y divide-white/5">
             <tr
               v-for="item in filteredSolutions"
               :key="item.id"
-              class="hover:bg-slate-900/40 transition-colors group"
+              class="hover:bg-white/[0.025] transition-colors group"
             >
               <td class="py-3.5 px-4">
                 <div class="flex items-center gap-3">
-                  <div class="w-7 h-7 rounded border border-border bg-slate-900 flex items-center justify-center text-slate-400 group-hover:text-emerald-400 group-hover:border-emerald-500/40 transition-colors">
-                    <Workflow class="w-3.5 h-3.5" />
+                  <div class="w-8 h-8 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-slate-400 group-hover:text-emerald-400 group-hover:border-emerald-500/30 transition-colors shrink-0">
+                    <Workflow class="w-4 h-4" />
                   </div>
                   <div>
-                    <div class="font-medium text-white group-hover:text-emerald-300 transition-colors">
+                    <span class="font-medium text-white group-hover:text-emerald-300 transition-colors block text-sm">
                       {{ item.title }}
-                    </div>
-                    <div class="text-[10px] font-mono text-slate-400 mt-0.5">
+                    </span>
+                    <span class="text-[11px] font-mono text-slate-400 block mt-0.5">
                       /solutions/{{ item.slug }}
-                    </div>
+                    </span>
                   </div>
                 </div>
               </td>
-              <td class="py-3.5 px-4 text-slate-300">
+              <td class="py-3.5 px-4 text-slate-300 font-medium">
                 {{ item.targetSector }}
               </td>
               <td class="py-3.5 px-4">
-                <span class="font-mono text-[11px] text-slate-300 border border-slate-800 px-2 py-0.5 rounded bg-slate-900/50">
+                <span class="font-mono text-[11px] text-slate-300 border border-white/10 px-2.5 py-1 rounded-md bg-[#07070b] inline-block">
                   {{ item.deploymentModel }}
                 </span>
               </td>
               <td class="py-3.5 px-4">
-                <AdminBadge
-                  :variant="item.status === 'Active' ? 'success' : item.status === 'In Review' ? 'info' : 'warning'"
-                  :label="item.status"
-                />
+                <button
+                  type="button"
+                  class="cursor-pointer"
+                  title="Click to toggle status"
+                  @click="handleToggleStatus(item.id)"
+                >
+                  <AdminBadge
+                    :variant="item.status === 'Active' ? 'success' : item.status === 'Draft' ? 'warning' : 'neutral'"
+                    :label="item.status"
+                  />
+                </button>
               </td>
-              <td class="py-3.5 px-4 font-mono text-slate-400 text-[11px]">
-                {{ item.lastModified }}
+              <td class="py-3.5 px-4 font-mono text-slate-400 text-xs tabular-nums">
+                {{ item.updatedAt || item.lastModified }}
               </td>
               <td class="py-3.5 px-4 text-right">
                 <div class="flex items-center justify-end gap-1.5">
                   <button
                     type="button"
-                    class="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-                    title="View Solution"
-                    @click="showNotification(`Viewing details for ${item.title}`)"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 hover:border-emerald-500/30 border border-transparent transition-colors"
+                    title="Edit Solution"
+                    @click="openEditModal(item)"
                   >
-                    <Eye class="w-3.5 h-3.5" />
+                    <Edit3 class="w-4 h-4" />
                   </button>
                   <button
                     type="button"
-                    class="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-                    title="Edit Architecture"
-                    @click="showNotification(`Editing ${item.title} ready for Phase 2 API connection.`)"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/30 border border-transparent transition-colors"
+                    title="Delete Solution"
+                    @click="confirmDelete(item)"
                   >
-                    <Edit3 class="w-3.5 h-3.5" />
+                    <Trash2 class="w-4 h-4" />
                   </button>
                 </div>
               </td>
@@ -154,48 +162,176 @@
         </table>
       </div>
 
-      <!-- Empty State If Filter Returns Nothing -->
-      <div v-if="filteredSolutions.length === 0" class="p-8">
-        <AdminEmptyState
-          title="No Solutions Found"
-          description="Try broadening your search term or clearing the deployment model filter."
-          icon-name="Workflow"
+      <!-- Empty State -->
+      <div v-if="filteredSolutions.length === 0" class="p-10 text-center">
+        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 mx-auto mb-3">
+          <Workflow class="w-6 h-6" />
+        </div>
+        <h4 class="text-sm font-semibold text-white">No Solutions Found</h4>
+        <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+          No solutions match your current filter criteria. Try adjusting keywords or resetting filters.
+        </p>
+        <button
+          type="button"
+          class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/25 transition-colors"
+          @click="resetFilters"
         >
-          <template #action>
-            <button
-              type="button"
-              class="px-3 py-1.5 rounded text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
-              @click="resetFilters"
-            >
-              Reset Filters
-            </button>
-          </template>
-        </AdminEmptyState>
+          <RotateCcw class="w-3.5 h-3.5" />
+          <span>Reset Filters</span>
+        </button>
       </div>
 
-      <!-- Footer Note -->
-      <div class="py-3 px-4 border-t border-border/80 bg-[#080c10]/40 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
-        <span>Displaying sample enterprise solutions for administrative layout verification.</span>
-        <span class="font-mono text-[10px] text-slate-400">Total Solutions: {{ sampleSolutions.length }}</span>
+      <!-- Table Footer -->
+      <div class="py-3.5 px-5 border-t border-white/[0.08] bg-[#07070b]/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <span>Showing <strong class="text-white font-semibold tabular-nums">{{ filteredSolutions.length }}</strong> of <strong class="text-white font-semibold tabular-nums">{{ solutions.length }}</strong> items</span>
+        <span class="font-mono text-[11px] text-slate-400 tabular-nums">Total Solutions: <span class="text-emerald-400 font-semibold">{{ solutions.length }}</span></span>
       </div>
     </div>
+
+    <!-- Solution Create/Edit Modal Dialog -->
+    <Teleport to="body">
+      <div
+        v-if="isModalOpen"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 font-sans"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div class="w-full max-w-lg rounded-2xl border border-white/[0.08] bg-[#0c141e] p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+            <h3 class="text-base font-semibold text-white tracking-tight font-sans">
+              {{ editingId ? 'Edit Solution' : 'Add New Solution' }}
+            </h3>
+            <button
+              type="button"
+              class="text-slate-400 hover:text-white p-1 rounded-md hover:bg-white/5 transition-colors"
+              @click="closeModal"
+            >
+              <X class="w-4 h-4" />
+            </button>
+          </div>
+
+          <form class="space-y-4 text-xs" @submit.prevent="handleSaveSolution">
+            <div>
+              <label class="block text-slate-300 font-medium mb-1">Solution Title</label>
+              <input
+                v-model="solutionForm.title"
+                required
+                type="text"
+                placeholder="e.g. Sovereign Intelligence Fabric"
+                class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-300 font-medium mb-1">URL Slug</label>
+                <input
+                  v-model="solutionForm.slug"
+                  required
+                  type="text"
+                  placeholder="e.g. sovereign-intelligence"
+                  class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+                />
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-medium mb-1">Target Sector</label>
+                <input
+                  v-model="solutionForm.targetSector"
+                  required
+                  type="text"
+                  placeholder="e.g. Defense & Public Sector"
+                  class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-300 font-medium mb-1">Deployment Model</label>
+                <select
+                  v-model="solutionForm.deploymentModel"
+                  class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-slate-300 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+                >
+                  <option value="Dedicated Cloud">Dedicated Cloud</option>
+                  <option value="Hybrid Edge">Hybrid Edge</option>
+                  <option value="On-Premises">On-Premises</option>
+                  <option value="Multi-Region">Multi-Region</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-medium mb-1">Status</label>
+                <select
+                  v-model="solutionForm.status"
+                  class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-slate-300 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+                >
+                  <option value="Active">Active</option>
+                  <option value="Draft">Draft</option>
+                  <option value="In Review">In Review</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-medium mb-1">Architecture Overview</label>
+              <textarea
+                v-model="solutionForm.overview"
+                rows="3"
+                placeholder="Brief technical summary of this solution architecture..."
+                class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+              />
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-white/[0.08]">
+              <button
+                type="button"
+                class="px-3.5 py-2 rounded-lg text-xs border border-white/10 hover:bg-white/5 text-slate-300 transition-colors"
+                @click="closeModal"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#10b981] hover:bg-[#059669] text-[#07070b] transition-colors shadow-[0_2px_8px_rgba(16,185,129,0.2)]"
+              >
+                {{ editingId ? 'Update Solution' : 'Save Solution' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </Teleport>
+
+    <!-- Delete Confirmation Dialog -->
+    <AdminConfirmDialog
+      :is-open="isDeleteDialogOpen"
+      title="Delete Solution"
+      :message="`Are you sure you want to delete '${itemToDelete?.title}'?`"
+      confirm-text="Delete Solution"
+      :is-destructive="true"
+      @confirm="handleExecuteDelete"
+      @cancel="isDeleteDialogOpen = false"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import {
   Workflow,
-  Search,
   Plus,
-  Eye,
+  Search,
   Edit3,
-  CheckCircle2,
-  X
+  Trash2,
+  X,
+  RotateCcw
 } from 'lucide-vue-next'
 import AdminPageHeader from '~/components/admin/layout/AdminPageHeader.vue'
 import AdminBadge from '~/components/admin/shared/AdminBadge.vue'
-import AdminEmptyState from '~/components/admin/shared/AdminEmptyState.vue'
+import AdminConfirmDialog from '~/components/admin/shared/AdminConfirmDialog.vue'
+import { useSolutionsApi } from '~/composables/useSolutionsApi'
+import { useAdminToast } from '~/composables/useAdminToast'
 import type { SolutionItem } from '~/types/admin'
 
 definePageMeta({
@@ -206,19 +342,41 @@ useHead({
   title: 'Solutions — KavoraX Global Admin'
 })
 
+const { solutions, fetchSolutions, createSolution, updateSolution, deleteSolution, toggleStatus } = useSolutionsApi()
+const toast = useAdminToast()
+
 const searchQuery = ref('')
 const selectedDeployment = ref('All')
 const selectedStatus = ref('All')
-const actionNotice = ref('')
 
-const showNotification = (msg: string) => {
-  actionNotice.value = msg
-  setTimeout(() => {
-    if (actionNotice.value === msg) {
-      actionNotice.value = ''
-    }
-  }, 4500)
-}
+const isModalOpen = ref(false)
+const editingId = ref<string | null>(null)
+const solutionForm = ref<Partial<SolutionItem>>({
+  title: '',
+  slug: '',
+  targetSector: 'Defense & Public Sector',
+  deploymentModel: 'Dedicated Cloud',
+  status: 'Active',
+  overview: ''
+})
+
+const isDeleteDialogOpen = ref(false)
+const itemToDelete = ref<SolutionItem | null>(null)
+
+onMounted(async () => {
+  await fetchSolutions()
+})
+
+const filteredSolutions = computed(() => {
+  return solutions.value.filter(item => {
+    const matchesSearch =
+      item.title.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+      item.targetSector.toLowerCase().includes(searchQuery.value.toLowerCase())
+    const matchesDeployment = selectedDeployment.value === 'All' || item.deploymentModel === selectedDeployment.value
+    const matchesStatus = selectedStatus.value === 'All' || item.status === selectedStatus.value
+    return matchesSearch && matchesDeployment && matchesStatus
+  })
+})
 
 const resetFilters = () => {
   searchQuery.value = ''
@@ -226,62 +384,78 @@ const resetFilters = () => {
   selectedStatus.value = 'All'
 }
 
-const sampleSolutions = ref<SolutionItem[]>([
-  {
-    id: 'sol-1',
-    title: 'Hybrid Cloud Transformation',
-    slug: 'hybrid-cloud-transformation',
-    targetSector: 'Global Enterprise & Banking',
-    deploymentModel: 'Hybrid Edge',
-    status: 'Active',
-    lastModified: '2026-10-15',
-    overview: 'Seamless migration bridges legacy on-prem infrastructure into private cloud meshes.'
-  },
-  {
-    id: 'sol-2',
-    title: 'Zero-Trust Sovereign Perimeter',
-    slug: 'zero-trust-sovereign',
-    targetSector: 'Government & Defense',
+const openAddModal = () => {
+  editingId.value = null
+  solutionForm.value = {
+    title: '',
+    slug: '',
+    targetSector: 'Defense & Public Sector',
     deploymentModel: 'Dedicated Cloud',
     status: 'Active',
-    lastModified: '2026-10-12',
-    overview: 'Air-gapped verification nodes preventing credential leaks across federal networks.'
-  },
-  {
-    id: 'sol-3',
-    title: 'Real-Time Vector Search Fabric',
-    slug: 'vector-search-fabric',
-    targetSector: 'FinTech & Capital Markets',
-    deploymentModel: 'Multi-Region',
-    status: 'Active',
-    lastModified: '2026-10-11',
-    overview: 'Distributed embedding clusters enabling sub-millisecond fraud pattern detection.'
-  },
-  {
-    id: 'sol-4',
-    title: 'Autonomous Edge Observability',
-    slug: 'autonomous-edge',
-    targetSector: 'Industrial IoT & Energy',
-    deploymentModel: 'On-Premises',
-    status: 'In Review',
-    lastModified: '2026-10-09',
-    overview: 'Telemetry aggregation nodes optimized for intermittent connectivity in remote grids.'
+    overview: ''
   }
-])
+  isModalOpen.value = true
+}
 
-const filteredSolutions = computed(() => {
-  return sampleSolutions.value.filter((item) => {
-    const matchesSearch =
-      item.title.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      item.targetSector.toLowerCase().includes(searchQuery.value.toLowerCase())
+const openEditModal = (item: SolutionItem) => {
+  editingId.value = item.id
+  solutionForm.value = { ...item }
+  isModalOpen.value = true
+}
 
-    const matchesDeployment =
-      selectedDeployment.value === 'All' || item.deploymentModel === selectedDeployment.value
+const closeModal = () => {
+  isModalOpen.value = false
+  editingId.value = null
+}
 
-    const matchesStatus =
-      selectedStatus.value === 'All' || item.status === selectedStatus.value
+const handleSaveSolution = async () => {
+  try {
+    if (editingId.value) {
+      await updateSolution({
+        ...solutionForm.value,
+        id: editingId.value,
+        updatedAt: new Date().toISOString().slice(0, 10)
+      } as SolutionItem)
+      toast.success('Solution updated successfully.')
+    } else {
+      await createSolution({
+        ...solutionForm.value,
+        updatedAt: new Date().toISOString().slice(0, 10)
+      })
+      toast.success('Solution created successfully.')
+    }
+    closeModal()
+  } catch (err: any) {
+    toast.error(err.message || 'Failed to save solution.')
+  }
+}
 
-    return matchesSearch && matchesDeployment && matchesStatus
-  })
-})
+const confirmDelete = (item: SolutionItem) => {
+  itemToDelete.value = item
+  isDeleteDialogOpen.value = true
+}
+
+const handleExecuteDelete = async () => {
+  if (!itemToDelete.value) return
+  try {
+    await deleteSolution(itemToDelete.value.id)
+    toast.success(`Solution '${itemToDelete.value.title}' deleted.`)
+  } catch (err: any) {
+    toast.error('Failed to delete solution.')
+  } finally {
+    isDeleteDialogOpen.value = false
+    itemToDelete.value = null
+  }
+}
+
+const handleToggleStatus = async (id: string) => {
+  try {
+    const updated = await toggleStatus(id)
+    if (updated) {
+      toast.info(`Status changed to ${updated.status}.`)
+    }
+  } catch (err: any) {
+    toast.error('Failed to update status.')
+  }
+}
 </script>

@@ -1,14 +1,14 @@
 <template>
-  <div class="flex flex-col items-center justify-center text-center p-8 sm:p-12 border border-dashed border-border rounded-lg bg-[#0b0f14]/50">
-    <div class="w-12 h-12 rounded-full bg-slate-900 border border-border flex items-center justify-center text-slate-400 mb-4">
+  <div class="flex flex-col items-center justify-center text-center p-8 sm:p-12 border border-dashed border-white/10 rounded-xl bg-white/[0.02] font-sans">
+    <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 mb-4">
       <slot name="icon">
-        <component :is="resolvedIcon" v-if="resolvedIcon" class="w-6 h-6 text-slate-400" />
+        <component :is="resolvedIcon" v-if="resolvedIcon" class="w-6 h-6 text-emerald-400" />
       </slot>
     </div>
-    <h3 class="text-sm font-medium text-white mb-1">
+    <h3 class="text-base font-semibold text-white mb-1 tracking-tight">
       {{ title }}
     </h3>
-    <p class="text-xs text-slate-400 max-w-sm mb-5 leading-relaxed">
+    <p class="text-xs sm:text-sm font-normal text-white/50 max-w-md mb-5 leading-relaxed">
       {{ description }}
     </p>
     <div v-if="$slots.action" class="flex items-center gap-3">
@@ -24,7 +24,9 @@ import {
   Package,
   Workflow,
   Building2,
-  FileQuestion
+  FileQuestion,
+  Image,
+  Search
 } from 'lucide-vue-next'
 
 const props = withDefaults(
@@ -46,10 +48,13 @@ const resolvedIcon = computed(() => {
       return Workflow
     case 'Building2':
       return Building2
+    case 'Image':
+      return Image
+    case 'Search':
+      return Search
     case 'Inbox':
-      return Inbox
     default:
-      return FileQuestion
+      return Inbox
   }
 })
 </script>

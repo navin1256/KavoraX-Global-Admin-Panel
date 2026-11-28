@@ -26,7 +26,7 @@ An independent, decoupled, enterprise-grade administrative management console fo
 
 ## 1. Overview & Key Capabilities
 
-The **KavoraX Global Admin Panel** serves as the central operational cockpit for managing enterprise digital infrastructure, catalog specifications, solutions, regulatory compliance frameworks, pricing plans, website content, and inbound sales leads.
+The **KavoraX Global Admin Panel** serves as the central administrative management console for managing enterprise digital infrastructure, catalog specifications, solutions, regulatory compliance frameworks, pricing plans, website content, and inbound sales leads.
 
 - **Independent Frontend**: Completely decoupled from the public corporate website.
 - **Enterprise Dark Theme**: Obsidian/charcoal palette (`#080c10`, `#0b0f14`, `#10161d`) with signature Emerald accents (`#10b981`).

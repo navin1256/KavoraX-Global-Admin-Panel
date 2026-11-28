@@ -1,0 +1,106 @@
+[
+  {
+    "id": "med-1",
+    "name": "Architectural Workspace",
+    "fileName": "architectural-workspace.webp",
+    "url": "/images/architectural-workspace.webp",
+    "size": 57884,
+    "mimeType": "image/webp",
+    "dimensions": "1920 × 1080",
+    "folder": "Architecture",
+    "uploadedAt": "2026-10-26",
+    "usedIn": [
+      "Products Hub",
+      "Operations Platform"
+    ]
+  },
+  {
+    "id": "med-2",
+    "name": "Executive Briefing",
+    "fileName": "executive-briefing.webp",
+    "url": "/images/executive-briefing.webp",
+    "size": 63208,
+    "mimeType": "image/webp",
+    "dimensions": "1920 × 1080",
+    "folder": "Briefings",
+    "uploadedAt": "2026-10-26",
+    "usedIn": [
+      "About Page",
+      "Telemetry Fabric"
+    ]
+  },
+  {
+    "id": "med-3",
+    "name": "FinTech Headquarters",
+    "fileName": "fintech-headquarters.webp",
+    "url": "/images/fintech-headquarters.webp",
+    "size": 169628,
+    "mimeType": "image/webp",
+    "dimensions": "1920 × 1080",
+    "folder": "Finance",
+    "uploadedAt": "2026-10-26",
+    "usedIn": [
+      "Financial Services Vertical",
+      "Business Analytics"
+    ]
+  },
+  {
+    "id": "med-4",
+    "name": "Global Connectivity",
+    "fileName": "global-connectivity.webp",
+    "url": "/images/global-connectivity.webp",
+    "size": 228872,
+    "mimeType": "image/webp",
+    "dimensions": "1920 × 1080",
+    "folder": "Network",
+    "uploadedAt": "2026-10-26",
+    "usedIn": [
+      "Enterprise Connectivity",
+      "Sovereign Sentry"
+    ]
+  },
+  {
+    "id": "med-5",
+    "name": "Healthcare Diagnostics",
+    "fileName": "healthcare-diagnostics.webp",
+    "url": "/images/healthcare-diagnostics.webp",
+    "size": 145976,
+    "mimeType": "image/webp",
+    "dimensions": "1920 × 1080",
+    "folder": "Healthcare",
+    "uploadedAt": "2026-10-26",
+    "usedIn": [
+      "Healthcare Vertical"
+    ]
+  },
+  {
+    "id": "med-6",
+    "name": "Logistics Terminal",
+    "fileName": "logistics-terminal.webp",
+    "url": "/images/logistics-terminal.webp",
+    "size": 254424,
+    "mimeType": "image/webp",
+    "dimensions": "1920 × 1080",
+    "folder": "Logistics",
+    "uploadedAt": "2026-10-26",
+    "usedIn": [
+      "Supply Chain Vertical",
+      "Neural Mesh"
+    ]
+  },
+  {
+    "id": "med-7",
+    "name": "Technology Infrastructure",
+    "fileName": "tech-infrastructure.webp",
+    "url": "/images/tech-infrastructure.webp",
+    "size": 165666,
+    "mimeType": "image/webp",
+    "dimensions": "1920 × 1080",
+    "folder": "Infrastructure",
+    "uploadedAt": "2026-10-26",
+    "usedIn": [
+      "Core Platform Engine",
+      "Public Sector"
+    ]
+  }
+]

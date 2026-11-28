@@ -1,36 +1,45 @@
 <template>
   <div
-    class="rounded-lg border border-border bg-[#0f161f] p-5 transition-colors hover:border-slate-700/80 flex flex-col justify-between"
+    class="rounded-2xl border border-white/10 bg-[#0c141e] p-5 hover:border-white/20 transition-colors flex flex-col justify-between font-sans select-none"
   >
-    <div class="flex items-center justify-between mb-3">
-      <span class="text-xs font-medium text-slate-400 uppercase tracking-wider font-mono">
+    <!-- Top Row: Metric Label on Left + Rounded Icon Container on Right -->
+    <div class="flex items-center justify-between gap-3 mb-3">
+      <span class="text-xs font-medium text-white/70 font-sans">
         {{ label }}
       </span>
-      <div class="w-8 h-8 rounded border border-border bg-slate-900/80 flex items-center justify-center text-slate-300">
-        <component :is="resolvedIcon" class="w-4 h-4 text-emerald-400" />
+      <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 flex-shrink-0">
+        <component :is="resolvedIcon" class="w-4 h-4 text-slate-400" />
       </div>
     </div>
 
-    <div>
-      <div class="flex items-baseline gap-2">
-        <span class="text-2xl font-semibold text-white tracking-tight">
-          {{ value }}
-        </span>
-        <span
-          v-if="change"
-          :class="[
-            'text-xs font-medium',
-            trend === 'up' ? 'text-emerald-400' : 'text-slate-400'
-          ]"
-        >
-          {{ change }}
-        </span>
-      </div>
-      <p class="text-[11px] text-slate-400 mt-1 flex items-center justify-between">
-        <span>{{ description }}</span>
-        <span class="text-[9px] font-mono text-slate-400 border border-slate-800 px-1 rounded bg-slate-900/60">
-          Sample
-        </span>
+    <!-- Middle Row: Large Bold tabular-nums Value + Compact Emerald Trend Pill (No duplicate 44 44) -->
+    <div class="flex items-baseline justify-between gap-2 my-1">
+      <span class="text-3xl font-bold text-white tracking-tight font-heading tabular-nums">
+        {{ value }}
+      </span>
+
+      <!-- Trend / Status Pill (Percentage or status indicator) -->
+      <span
+        v-if="change"
+        :class="[
+          'text-xs font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 font-mono',
+          trend === 'up'
+            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+            : trend === 'warning' || trend === 'down'
+            ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+            : 'bg-white/5 text-slate-300 border border-white/10'
+        ]"
+      >
+        <TrendingUp v-if="trend === 'up'" class="w-3 h-3" />
+        <AlertCircle v-else-if="trend === 'warning'" class="w-3 h-3" />
+        <span>{{ change }}</span>
+      </span>
+    </div>
+
+    <!-- Bottom Row: Clean Comparison / Sub-caption -->
+    <div class="mt-2 pt-2 border-t border-white/5">
+      <p class="text-xs text-slate-400 leading-normal">
+        {{ description || 'vs. previous period' }}
       </p>
     </div>
   </div>
@@ -43,7 +52,10 @@ import {
   Workflow,
   Mail,
   FileText,
-  Activity
+  Users,
+  Activity,
+  TrendingUp,
+  AlertCircle
 } from 'lucide-vue-next'
 
 const props = withDefaults(
@@ -51,7 +63,7 @@ const props = withDefaults(
     label: string
     value: string
     change?: string
-    trend?: 'up' | 'down' | 'neutral'
+    trend?: 'up' | 'down' | 'neutral' | 'warning'
     description?: string
     iconName?: string
   }>(),
@@ -73,6 +85,8 @@ const resolvedIcon = computed(() => {
       return Mail
     case 'FileText':
       return FileText
+    case 'Users':
+      return Users
     default:
       return Activity
   }

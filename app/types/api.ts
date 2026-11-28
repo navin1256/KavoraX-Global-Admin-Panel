@@ -34,6 +34,7 @@ export interface ContactMessageDto {
   name: string
   email: string
   phone: string | null
+  company?: string | null
   subject: string | null
   message: string
   status: string

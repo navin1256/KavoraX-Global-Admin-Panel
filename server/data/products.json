@@ -1,0 +1,117 @@
+[
+  {
+    "id": "prod-1",
+    "name": "KavoraX Core Platform Engine",
+    "code": "KX-ENG-01",
+    "category": "Core Platform",
+    "tier": "Sovereign",
+    "status": "Active",
+    "updatedAt": "2026-10-28",
+    "description": "Autonomous microkernel orchestrating cloud compute pipelines with sub-millisecond dispatch.",
+    "features": [
+      "Real-time telemetry stream",
+      "Zero-trust cryptographic isolation",
+      "Auto-scaling vector pipeline"
+    ],
+    "benefits": [
+      "99.999% SLA availability",
+      "Single pane of glass operations",
+      "Zero data egress leak risk"
+    ],
+    "imageUrl": "/images/tech-infrastructure.webp",
+    "seoTitle": "Core Platform Engine — KavoraX Global",
+    "seoDescription": "Enterprise microkernel orchestrating scalable cloud pipelines."
+  },
+  {
+    "id": "prod-2",
+    "name": "Enterprise Vector Mesh Gateway",
+    "code": "KX-VEC-04",
+    "category": "AI Infrastructure",
+    "tier": "Enterprise",
+    "status": "Active",
+    "updatedAt": "2026-10-25",
+    "description": "High-throughput embeddings index with low-latency search and federated routing.",
+    "features": [
+      "HNSW graph indexing",
+      "Hybrid BM25 + dense search",
+      "Multi-tenant tenant token partition"
+    ],
+    "benefits": [
+      "10x faster query retrieval",
+      "Deterministic memory limits",
+      "Native GPU acceleration"
+    ],
+    "imageUrl": "/images/architectural-workspace.webp",
+    "seoTitle": "Enterprise Vector Mesh — KavoraX Global",
+    "seoDescription": "High-throughput vector search for autonomous AI agent pipelines."
+  },
+  {
+    "id": "prod-3",
+    "name": "Sovereign Cloud Sentry",
+    "code": "KX-SEC-09",
+    "category": "Cloud Security",
+    "tier": "Sovereign",
+    "status": "Active",
+    "updatedAt": "2026-10-22",
+    "description": "Continuous cryptographic perimeter and zero-trust policy engine enforcing RBAC.",
+    "features": [
+      "Continuous token verification",
+      "Automated intrusion triage",
+      "Air-gapped deployment support"
+    ],
+    "benefits": [
+      "Complete SOC2 & GxP compliance",
+      "Immutable audit logs",
+      "Zero-overhead policy enforcement"
+    ],
+    "imageUrl": "/images/global-connectivity.webp",
+    "seoTitle": "Sovereign Cloud Sentry — KavoraX Global",
+    "seoDescription": "Hardened security boundary for mission-critical enterprise workloads."
+  },
+  {
+    "id": "prod-4",
+    "name": "Neural Mesh Edge Gateway",
+    "code": "KX-EDG-02",
+    "category": "AI Infrastructure",
+    "tier": "Enterprise",
+    "status": "Draft",
+    "updatedAt": "2026-10-18",
+    "description": "Edge distributed agent coordination network for localized autonomous operations.",
+    "features": [
+      "Offline edge sync",
+      "P2P consensus engine",
+      "Low-power ARM optimization"
+    ],
+    "benefits": [
+      "Resilient to WAN disconnects",
+      "Local caching",
+      "Near-zero roundtrip latency"
+    ],
+    "imageUrl": "/images/logistics-terminal.webp",
+    "seoTitle": "Neural Mesh Edge Gateway — KavoraX Global",
+    "seoDescription": "Autonomous edge mesh connecting distributed retail and industrial endpoints."
+  },
+  {
+    "id": "prod-5",
+    "name": "Telemetry & Observability Fabric",
+    "code": "KX-TEL-11",
+    "category": "Core Platform",
+    "tier": "Core",
+    "status": "Active",
+    "updatedAt": "2026-10-15",
+    "description": "Real-time telemetry aggregator with OpenTelemetry compliance and live PostgreSQL persistence.",
+    "features": [
+      "OpenTelemetry ingestion",
+      "Automated anomaly detection",
+      "Configurable retention policies"
+    ],
+    "benefits": [
+      "Sub-second alert notification",
+      "Cost-effective long-term cold storage",
+      "Unified metrics & traces"
+    ],
+    "imageUrl": "/images/executive-briefing.webp",
+    "seoTitle": "Telemetry & Observability — KavoraX Global",
+    "seoDescription": "Full-stack enterprise observability and telemetry stream."
+  }
+]

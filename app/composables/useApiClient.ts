@@ -50,18 +50,19 @@ export const useApiClient = () => {
   }
 
   /**
-   * Standard GET request
+   * Standard GET request against Spring Boot backend
    */
   const get = async <T>(path: string, query?: Record<string, any>): Promise<T> => {
     const cleanPath = path.startsWith('/') ? path : `/${path}`
     const url = `${apiBaseUrl}${cleanPath}`
 
     try {
-      return await $fetch<T>(url, {
+      const response = await $fetch<T>(url, {
         method: 'GET',
         headers: getHeaders(),
         query
       })
+      return response as unknown as T
     } catch (err: any) {
       return await handleHttpError(err)
     }
@@ -95,7 +96,7 @@ export const useApiClient = () => {
       }
 
       return {
-        data: response._data || [],
+        data: (response._data || []) as unknown as T[],
         meta
       }
     } catch (err: any) {
@@ -111,20 +112,56 @@ export const useApiClient = () => {
     const url = `${apiBaseUrl}${cleanPath}`
 
     try {
-      return await $fetch<T>(url, {
+      const response = await $fetch<T>(url, {
         method: 'POST',
         headers: getHeaders(),
         body
       })
+      return response as unknown as T
     } catch (err: any) {
       return await handleHttpError(err)
     }
+  }
+
+  /**
+   * Internal Nitro Server API calls (/api/products, /api/solutions, etc.)
+   */
+  const internalGet = async <T>(path: string, query?: Record<string, any>): Promise<T> => {
+    const cleanPath = path.startsWith('/') ? path : `/${path}`
+    const url = `/api${cleanPath.startsWith('/api') ? cleanPath.slice(4) : cleanPath}`
+    const res = await $fetch<T>(url, { method: 'GET', query })
+    return res as unknown as T
+  }
+
+  const internalPost = async <T>(path: string, body?: any): Promise<T> => {
+    const cleanPath = path.startsWith('/') ? path : `/${path}`
+    const url = `/api${cleanPath.startsWith('/api') ? cleanPath.slice(4) : cleanPath}`
+    const res = await $fetch<T>(url, { method: 'POST', body })
+    return res as unknown as T
+  }
+
+  const internalPut = async <T>(path: string, body?: any): Promise<T> => {
+    const cleanPath = path.startsWith('/') ? path : `/${path}`
+    const url = `/api${cleanPath.startsWith('/api') ? cleanPath.slice(4) : cleanPath}`
+    const res = await $fetch<T>(url, { method: 'PUT', body })
+    return res as unknown as T
+  }
+
+  const internalDelete = async <T>(path: string, query?: Record<string, any>): Promise<T> => {
+    const cleanPath = path.startsWith('/') ? path : `/${path}`
+    const url = `/api${cleanPath.startsWith('/api') ? cleanPath.slice(4) : cleanPath}`
+    const res = await $fetch<T>(url, { method: 'DELETE', query })
+    return res as unknown as T
   }
 
   return {
     apiBaseUrl,
     get,
     getPaginated,
-    post
+    post,
+    internalGet,
+    internalPost,
+    internalPut,
+    internalDelete
   }
 }

@@ -1,5 +1,5 @@
-import { ref } from 'vue'
-import type { NavItem } from '~/types/admin'
+import { useState, computed } from '#imports'
+import type { NavItem, NavGroup } from '~/types/admin'
 
 export const useAdminNav = () => {
   const isMobileNavOpen = useState<boolean>('admin-mobile-nav', () => false)
@@ -16,64 +16,92 @@ export const useAdminNav = () => {
     isMobileNavOpen.value = true
   }
 
-  const navItems: NavItem[] = [
+  const navGroups: NavGroup[] = [
     {
-      name: 'Dashboard',
-      to: '/admin',
-      icon: 'LayoutDashboard'
+      title: 'Overview',
+      items: [
+        {
+          name: 'Dashboard',
+          to: '/admin',
+          icon: 'LayoutDashboard'
+        }
+      ]
     },
     {
-      name: 'Products',
-      to: '/admin/products',
-      icon: 'Package',
-      badge: '4'
+      title: 'Management',
+      items: [
+        {
+          name: 'Products',
+          to: '/admin/products',
+          icon: 'Package'
+        },
+        {
+          name: 'Solutions',
+          to: '/admin/solutions',
+          icon: 'Workflow'
+        },
+        {
+          name: 'Industries',
+          to: '/admin/industries',
+          icon: 'Building2'
+        },
+        {
+          name: 'Pricing',
+          to: '/admin/pricing',
+          icon: 'CreditCard'
+        },
+        {
+          name: 'Demo Leads',
+          to: '/admin/leads',
+          icon: 'Users',
+          badge: '44',
+          badgeVariant: 'emerald'
+        },
+        {
+          name: 'Contact Inquiries',
+          to: '/admin/enquiries',
+          icon: 'Mail',
+          badge: '18',
+          badgeVariant: 'amber'
+        },
+        {
+          name: 'Website Content',
+          to: '/admin/content',
+          icon: 'FileText'
+        },
+        {
+          name: 'Media Library',
+          to: '/admin/media',
+          icon: 'Image'
+        }
+      ]
     },
     {
-      name: 'Solutions',
-      to: '/admin/solutions',
-      icon: 'Workflow',
-      badge: '4'
-    },
-    {
-      name: 'Industries',
-      to: '/admin/industries',
-      icon: 'Building2',
-      badge: '5'
-    },
-    {
-      name: 'Pricing',
-      to: '/admin/pricing',
-      icon: 'CreditCard'
-    },
-    {
-      name: 'Demo Leads',
-      to: '/admin/leads',
-      icon: 'Users',
-      badge: 'Live'
-    },
-    {
-      name: 'Contact Inquiries',
-      to: '/admin/enquiries',
-      icon: 'Mail',
-      badge: 'Live'
-    },
-    {
-      name: 'Website Content',
-      to: '/admin/content',
-      icon: 'FileText'
-    },
-    {
-      name: 'Settings',
-      to: '/admin/settings',
-      icon: 'Settings'
+      title: 'System',
+      items: [
+        {
+          name: 'Settings',
+          to: '/admin/settings',
+          icon: 'Settings'
+        },
+        {
+          name: 'Help / Docs',
+          to: '/admin/settings',
+          icon: 'HelpCircle'
+        }
+      ]
     }
   ]
+
+  const navItems = computed<NavItem[]>(() => navGroups.flatMap(group => group.items))
 
   return {
     isMobileNavOpen,
     toggleMobileNav,
     closeMobileNav,
     openMobileNav,
-    navItems
+    navGroups,
+    navItems: navItems.value
   }
 }
+

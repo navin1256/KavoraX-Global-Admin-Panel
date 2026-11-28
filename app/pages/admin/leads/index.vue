@@ -2,12 +2,12 @@
   <div class="space-y-6">
     <!-- Page Header -->
     <AdminPageHeader
-      title="Demo & Session Leads"
-      description="Manage enterprise product walkthrough bookings and experience center session requests."
+      title="Demo Leads"
+      description="Review and manage inbound walkthrough bookings and executive briefing requests."
     >
       <template #badge>
-        <span class="text-xs font-mono text-emerald-400 border border-emerald-800/40 px-2 py-0.5 rounded bg-emerald-950/40">
-          {{ meta.totalCount }} Total
+        <span class="text-xs font-mono text-white/70 border border-white/10 px-2.5 py-0.5 rounded-full bg-white/5 tabular-nums">
+          {{ meta.totalCount }} Total Recorded
         </span>
       </template>
 
@@ -16,16 +16,16 @@
           <button
             type="button"
             :disabled="isLoading"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-border bg-[#0f161f] text-slate-300 hover:text-white hover:bg-slate-900 transition-colors disabled:opacity-50"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-[#0c141e] text-slate-300 hover:text-white hover:border-emerald-500/40 transition-colors disabled:opacity-50"
             @click="loadLeads"
           >
-            <RefreshCw :class="['w-3.5 h-3.5', isLoading ? 'animate-spin text-emerald-400' : 'text-slate-400']" />
+            <RefreshCw :class="['w-3.5 h-3.5 text-slate-400', isLoading ? 'animate-spin text-emerald-400' : '']" />
             <span>{{ isLoading ? 'Refreshing...' : 'Refresh' }}</span>
           </button>
 
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-border bg-[#0f161f] text-slate-300 hover:text-white hover:bg-slate-900 transition-colors shadow-sm"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-[#0c141e] text-slate-300 hover:text-white hover:border-emerald-500/40 transition-colors shadow-sm"
             @click="handleExportCsv"
           >
             <Download class="w-3.5 h-3.5 text-slate-400" />
@@ -34,9 +34,9 @@
 
           <NuxtLink
             to="/admin/enquiries"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-white transition-colors"
+            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#10b981] hover:bg-[#059669] text-[#07070b] transition-colors shadow-[0_2px_10px_rgba(16,185,129,0.25)]"
           >
-            <Mail class="w-3.5 h-3.5 text-emerald-400" />
+            <Mail class="w-3.5 h-3.5" />
             <span>Contact Inquiries</span>
           </NuxtLink>
         </div>
@@ -46,10 +46,10 @@
     <!-- Error Alert if API Fails -->
     <div
       v-if="error"
-      class="p-4 rounded-lg border border-rose-800/60 bg-rose-950/40 text-xs text-rose-300 flex items-center justify-between"
+      class="p-4 rounded-xl border border-rose-800/60 bg-rose-950/40 text-xs text-rose-300 flex items-center justify-between"
     >
       <div class="flex items-center gap-2.5">
-        <AlertCircle class="w-4 h-4 text-rose-400 flex-shrink-0" />
+        <AlertCircle class="w-4 h-4 text-rose-400 shrink-0" />
         <span>{{ error }}</span>
       </div>
       <button
@@ -61,96 +61,85 @@
       </button>
     </div>
 
-    <!-- Live Telemetry Banner -->
-    <div class="p-3 rounded-md border border-border bg-[#080c10]/70 flex items-center justify-between text-xs text-slate-400">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400" />
-        <span>Connected to Spring Boot: <code>GET /api/v1/admin/demo-leads</code></span>
-      </div>
-      <span class="text-[10px] font-mono text-emerald-400 uppercase hidden sm:inline-block">PostgreSQL Persisted</span>
-    </div>
-
-    <!-- Notification Toast -->
-    <div
-      v-if="toastMessage"
-      class="p-3 rounded-md border border-emerald-800/60 bg-emerald-950/50 text-xs text-emerald-300 flex items-center justify-between transition-all"
-    >
-      <div class="flex items-center gap-2">
-        <CheckCircle2 class="w-4 h-4 text-emerald-400 flex-shrink-0" />
-        <span>{{ toastMessage }}</span>
-      </div>
-      <button
-        type="button"
-        class="text-emerald-400 hover:text-emerald-200 p-0.5"
-        @click="toastMessage = ''"
-      >
-        <X class="w-4 h-4" />
-      </button>
-    </div>
-
-    <!-- 4 Summary Metric Cards (Derived from real backend dataset) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="rounded-lg border border-border bg-[#0f161f] p-4 flex items-center justify-between">
-        <div>
-          <div class="text-[11px] font-mono uppercase text-slate-400">Total Records</div>
-          <div class="text-2xl font-semibold text-white mt-1">{{ meta.totalCount }}</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Persisted in database</div>
+    <!-- 4 Summary Metric Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 font-sans">
+      <div class="rounded-xl border border-white/[0.08] bg-[#0c141e] p-4 flex flex-col justify-between select-none">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">Total Leads</span>
+          <div class="w-7 h-7 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-slate-400">
+            <Users class="w-3.5 h-3.5" />
+          </div>
         </div>
-        <div class="w-10 h-10 rounded-lg border border-border bg-[#080c10] flex items-center justify-center text-slate-400">
-          <Users class="w-5 h-5 text-emerald-400" />
+        <div class="mt-2">
+          <span class="text-xl sm:text-2xl font-bold text-white tracking-tight tabular-nums font-heading">{{ meta.totalCount }}</span>
+          <span class="text-[11px] text-slate-400 block mt-0.5 font-mono">Inbound pipeline</span>
         </div>
       </div>
 
-      <div class="rounded-lg border border-border bg-[#0f161f] p-4 flex items-center justify-between">
-        <div>
-          <div class="text-[11px] font-mono uppercase text-slate-400">Demo Bookings</div>
-          <div class="text-2xl font-semibold text-emerald-400 mt-1">{{ demoBookingsCount }}</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Walkthrough requests</div>
+      <div class="rounded-xl border border-white/[0.08] bg-[#0c141e] p-4 flex flex-col justify-between select-none">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">Demo Bookings</span>
+          <div class="w-7 h-7 rounded-lg border border-emerald-500/20 bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+            <Package class="w-3.5 h-3.5" />
+          </div>
         </div>
-        <div class="w-10 h-10 rounded-lg border border-emerald-800/40 bg-emerald-950/30 flex items-center justify-center text-emerald-400">
-          <Package class="w-5 h-5" />
-        </div>
-      </div>
-
-      <div class="rounded-lg border border-border bg-[#0f161f] p-4 flex items-center justify-between">
-        <div>
-          <div class="text-[11px] font-mono uppercase text-slate-400">Experience Sessions</div>
-          <div class="text-2xl font-semibold text-sky-400 mt-1">{{ sessionRequestsCount }}</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Center scheduling</div>
-        </div>
-        <div class="w-10 h-10 rounded-lg border border-sky-800/40 bg-sky-950/30 flex items-center justify-center text-sky-400">
-          <Workflow class="w-5 h-5" />
+        <div class="mt-2">
+          <span class="text-xl sm:text-2xl font-bold text-emerald-400 tracking-tight tabular-nums font-heading">{{ demoBookingsCount }}</span>
+          <span class="text-[11px] text-slate-400 block mt-0.5 font-mono">Scheduled sessions</span>
         </div>
       </div>
 
-      <div class="rounded-lg border border-border bg-[#0f161f] p-4 flex items-center justify-between">
-        <div>
-          <div class="text-[11px] font-mono uppercase text-slate-400">Pending Triage</div>
-          <div class="text-2xl font-semibold text-amber-400 mt-1">{{ pendingLeadsCount }}</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Action required</div>
+      <div class="rounded-xl border border-white/[0.08] bg-[#0c141e] p-4 flex flex-col justify-between select-none">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">Session Requests</span>
+          <div class="w-7 h-7 rounded-lg border border-sky-500/20 bg-sky-500/10 flex items-center justify-center text-sky-400">
+            <Workflow class="w-3.5 h-3.5" />
+          </div>
         </div>
-        <div class="w-10 h-10 rounded-lg border border-amber-800/40 bg-amber-950/30 flex items-center justify-center text-amber-400">
-          <Calendar class="w-5 h-5" />
+        <div class="mt-2">
+          <span class="text-xl sm:text-2xl font-bold text-white tracking-tight tabular-nums font-heading">{{ sessionRequestsCount }}</span>
+          <span class="text-[11px] text-slate-400 block mt-0.5 font-mono">Executive briefings</span>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-white/[0.08] bg-[#0c141e] p-4 flex flex-col justify-between select-none">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">Pending Review</span>
+          <div class="w-7 h-7 rounded-lg border border-amber-500/20 bg-amber-500/10 flex items-center justify-center text-amber-400">
+            <Calendar class="w-3.5 h-3.5" />
+          </div>
+        </div>
+        <div class="mt-2">
+          <span class="text-xl sm:text-2xl font-bold text-amber-400 tracking-tight tabular-nums font-heading">{{ pendingLeadsCount }}</span>
+          <span class="text-[11px] text-slate-400 block mt-0.5 font-mono">Follow-up queue</span>
         </div>
       </div>
     </div>
 
     <!-- Filter & Search Controls -->
-    <div class="p-4 rounded-lg border border-border bg-[#0f161f] flex flex-col sm:flex-row gap-3 items-center justify-between">
-      <div class="relative w-full sm:w-80">
+    <div class="rounded-xl border border-white/[0.08] bg-[#0c141e] p-3.5 font-sans flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div class="relative flex-1 max-w-md">
         <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
           v-model="searchQuery"
           type="text"
-          placeholder="Search by name, company, email, requirements..."
-          class="w-full pl-9 pr-3 py-1.5 rounded-md text-xs bg-[#080c10] border border-border text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          placeholder="Search by name, company, or email..."
+          class="w-full pl-9 pr-8 py-2 rounded-lg text-xs bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60 transition-colors"
         />
+        <button
+          v-if="searchQuery"
+          type="button"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-0.5"
+          @click="searchQuery = ''"
+        >
+          <X class="w-3.5 h-3.5" />
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 w-full sm:w-auto">
+      <div class="flex flex-wrap items-center gap-2 justify-start md:justify-end">
         <select
           v-model="selectedType"
-          class="px-2.5 py-1.5 rounded-md text-xs bg-[#080c10] border border-border text-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          class="px-3 py-2 rounded-lg text-xs bg-[#07070b] border border-white/10 text-slate-200 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60 transition-colors cursor-pointer"
         >
           <option value="ALL">All Types</option>
           <option value="DEMO_BOOKING">Demo Booking</option>
@@ -160,7 +149,7 @@
 
         <select
           v-model="selectedStatus"
-          class="px-2.5 py-1.5 rounded-md text-xs bg-[#080c10] border border-border text-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          class="px-3 py-2 rounded-lg text-xs bg-[#07070b] border border-white/10 text-slate-200 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60 transition-colors cursor-pointer"
         >
           <option value="ALL">All Statuses</option>
           <option value="PENDING">Pending</option>
@@ -171,66 +160,68 @@
         <button
           v-if="searchQuery || selectedType !== 'ALL' || selectedStatus !== 'ALL'"
           type="button"
-          class="px-2.5 py-1.5 rounded-md text-xs border border-border hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+          title="Reset search and filters"
           @click="resetFilters"
         >
-          Reset
+          <RotateCcw class="w-3.5 h-3.5 text-slate-400" />
+          <span>Reset</span>
         </button>
       </div>
     </div>
 
     <!-- Data Table -->
-    <div class="rounded-lg border border-border bg-[#0f161f] overflow-hidden">
+    <div class="rounded-2xl border border-white/[0.08] bg-[#0c141e] overflow-hidden font-sans">
       <!-- Loading State -->
       <div v-if="isLoading" class="p-12 text-center text-slate-400 space-y-3">
         <Loader2 class="w-8 h-8 animate-spin mx-auto text-emerald-400" />
-        <p class="text-xs font-mono">Fetching demo leads from database...</p>
+        <p class="text-xs">Loading demo leads...</p>
       </div>
 
       <!-- Empty State -->
-      <div v-else-if="filteredLeads.length === 0" class="p-12">
-        <AdminEmptyState
-          title="No Demo Leads Found"
-          description="No records match your active search or filter criteria."
-          icon-name="Inbox"
+      <div v-else-if="filteredLeads.length === 0" class="p-10 text-center">
+        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 mx-auto mb-3">
+          <Users class="w-6 h-6" />
+        </div>
+        <h4 class="text-sm font-semibold text-white">No Demo Leads Found</h4>
+        <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+          No records match your active search or filter criteria.
+        </p>
+        <button
+          type="button"
+          class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/25 transition-colors"
+          @click="resetFilters"
         >
-          <template #action>
-            <button
-              type="button"
-              class="px-3 py-1.5 rounded text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
-              @click="resetFilters"
-            >
-              Reset Filters
-            </button>
-          </template>
-        </AdminEmptyState>
+          <RotateCcw class="w-3.5 h-3.5" />
+          <span>Reset Filters</span>
+        </button>
       </div>
 
       <!-- Populated Table -->
       <div v-else class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-[#080c10]/80 border-b border-border text-slate-400 font-mono uppercase text-[11px]">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-[#07070b] border-b border-white/[0.08] text-white/60 uppercase text-[11px] font-semibold tracking-wider font-sans not-italic">
             <tr>
-              <th scope="col" class="py-3 px-4">Lead / Contact</th>
-              <th scope="col" class="py-3 px-4">Company</th>
-              <th scope="col" class="py-3 px-4">Lead Type</th>
-              <th scope="col" class="py-3 px-4">Requirements / Scope</th>
-              <th scope="col" class="py-3 px-4">Scheduled Date</th>
-              <th scope="col" class="py-3 px-4">Status</th>
-              <th scope="col" class="py-3 px-4">Recorded</th>
-              <th scope="col" class="py-3 px-4 text-right">Actions</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[220px]">Lead / Contact</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[140px]">Company</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[130px]">Lead Type</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[200px]">Requirements</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[130px]">Scheduled Date</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[110px]">Status</th>
+              <th scope="col" class="py-3.5 px-4 min-w-[110px]">Date</th>
+              <th scope="col" class="py-3.5 px-4 text-right min-w-[80px]">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-border/60">
+          <tbody class="divide-y divide-white/5">
             <tr
               v-for="lead in filteredLeads"
               :key="lead.id"
-              class="hover:bg-slate-900/40 transition-colors group cursor-pointer"
+              class="hover:bg-white/[0.025] transition-colors group cursor-pointer"
               @click="openLeadDrawer(lead)"
             >
               <td class="py-3.5 px-4">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-7 h-7 rounded-full bg-emerald-950/60 border border-emerald-800/40 text-emerald-300 flex items-center justify-center font-semibold text-[11px] flex-shrink-0">
+                  <div class="w-7 h-7 rounded-full bg-white/5 border border-white/10 text-white/80 flex items-center justify-center font-semibold text-[11px] shrink-0">
                     {{ getInitials(lead.name) }}
                   </div>
                   <div>
@@ -247,7 +238,7 @@
                 <span class="font-medium">{{ lead.company || '—' }}</span>
               </td>
               <td class="py-3.5 px-4">
-                <span class="font-mono text-[10px] text-emerald-300 border border-emerald-800/40 px-2 py-0.5 rounded bg-emerald-950/40">
+                <span class="font-mono text-[10px] text-white/80 border border-white/10 px-2 py-0.5 rounded bg-white/5">
                   {{ lead.type }}
                 </span>
               </td>
@@ -267,17 +258,17 @@
                   :label="lead.status"
                 />
               </td>
-              <td class="py-3.5 px-4 font-mono text-[11px] text-slate-400">
+              <td class="py-3.5 px-4 font-mono text-slate-400 text-xs tabular-nums">
                 {{ formatDate(lead.createdAt) }}
               </td>
               <td class="py-3.5 px-4 text-right" @click.stop>
                 <button
                   type="button"
-                  class="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-                  title="Inspect Lead Details"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+                  title="View Details"
                   @click="openLeadDrawer(lead)"
                 >
-                  <Eye class="w-3.5 h-3.5" />
+                  <Eye class="w-4 h-4" />
                 </button>
               </td>
             </tr>
@@ -285,10 +276,10 @@
         </table>
       </div>
 
-      <!-- Table Footer Note -->
-      <div class="py-3 px-4 border-t border-border/80 bg-[#080c10]/40 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
-        <span>Displaying live records from <code>/api/v1/admin/demo-leads</code></span>
-        <span class="font-mono text-[10px] text-slate-400">Active Records: {{ filteredLeads.length }} of {{ meta.totalCount }}</span>
+      <!-- Table Footer -->
+      <div class="py-3.5 px-5 border-t border-white/[0.08] bg-[#07070b]/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <span>Showing <strong class="text-white font-semibold tabular-nums">{{ filteredLeads.length }}</strong> of <strong class="text-white font-semibold tabular-nums">{{ meta.totalCount }}</strong> leads</span>
+        <span class="font-mono text-[11px] text-slate-400">Page 1 of 1</span>
       </div>
     </div>
 
@@ -313,14 +304,13 @@ import {
   Download,
   Eye,
   Mail,
-  CheckCircle2,
   AlertCircle,
   Loader2,
-  X
+  X,
+  RotateCcw
 } from 'lucide-vue-next'
 import AdminPageHeader from '~/components/admin/layout/AdminPageHeader.vue'
 import AdminBadge from '~/components/admin/shared/AdminBadge.vue'
-import AdminEmptyState from '~/components/admin/shared/AdminEmptyState.vue'
 import LeadDetailDrawer from '~/components/admin/leads/LeadDetailDrawer.vue'
 import { useDemoLeadsApi } from '~/composables/useDemoLeadsApi'
 import type { DemoLeadDto } from '~/types/api'
@@ -338,7 +328,6 @@ const { leads, meta, isLoading, error, fetchDemoLeads } = useDemoLeadsApi()
 const searchQuery = ref('')
 const selectedType = ref('ALL')
 const selectedStatus = ref('ALL')
-const toastMessage = ref('')
 
 const isDrawerOpen = ref(false)
 const activeLead = ref<DemoLeadDto | null>(null)
@@ -346,15 +335,16 @@ const activeLead = ref<DemoLeadDto | null>(null)
 const loadLeads = async () => {
   try {
     await fetchDemoLeads({
-      type: selectedType.value !== 'ALL' ? selectedType.value : undefined
+      page: 0,
+      size: 50
     })
-  } catch (err) {
-    // Error is captured in useDemoLeadsApi
+  } catch (err: any) {
+    // Handled by composable error ref
   }
 }
 
-onMounted(() => {
-  loadLeads()
+onMounted(async () => {
+  await loadLeads()
 })
 
 const demoBookingsCount = computed(() => {
@@ -370,26 +360,18 @@ const pendingLeadsCount = computed(() => {
 })
 
 const filteredLeads = computed(() => {
-  return leads.value.filter((lead) => {
+  return leads.value.filter(l => {
     const q = searchQuery.value.toLowerCase().trim()
-    const matchesQuery = !q ||
-      lead.name.toLowerCase().includes(q) ||
-      lead.email.toLowerCase().includes(q) ||
-      (lead.company && lead.company.toLowerCase().includes(q)) ||
-      (lead.requirements && lead.requirements.toLowerCase().includes(q)) ||
-      (lead.phone && lead.phone.includes(q))
-
-    const matchesType = selectedType.value === 'ALL' || lead.type === selectedType.value
-    const matchesStatus = selectedStatus.value === 'ALL' || lead.status === selectedStatus.value
-
-    return matchesQuery && matchesType && matchesStatus
+    const matchesSearch =
+      !q ||
+      l.name.toLowerCase().includes(q) ||
+      l.email.toLowerCase().includes(q) ||
+      (l.company && l.company.toLowerCase().includes(q))
+    const matchesType = selectedType.value === 'ALL' || l.type === selectedType.value
+    const matchesStatus = selectedStatus.value === 'ALL' || l.status === selectedStatus.value
+    return matchesSearch && matchesType && matchesStatus
   })
 })
-
-const openLeadDrawer = (lead: DemoLeadDto) => {
-  activeLead.value = lead
-  isDrawerOpen.value = true
-}
 
 const resetFilters = () => {
   searchQuery.value = ''
@@ -397,14 +379,18 @@ const resetFilters = () => {
   selectedStatus.value = 'ALL'
 }
 
-const getInitials = (name: string) => {
-  if (!name) return 'LD'
-  return name
-    .split(' ')
-    .map(p => p[0])
-    .join('')
-    .substring(0, 2)
-    .toUpperCase()
+const openLeadDrawer = (lead: DemoLeadDto) => {
+  activeLead.value = lead
+  isDrawerOpen.value = true
+}
+
+const getInitials = (name?: string) => {
+  if (!name) return '—'
+  const parts = name.trim().split(/\s+/)
+  if (parts.length >= 2) {
+    return `${(parts[0]?.[0] ?? '').toUpperCase()}${(parts[1]?.[0] ?? '').toUpperCase()}`
+  }
+  return (name[0] ?? '').toUpperCase()
 }
 
 const formatDate = (iso?: string) => {
@@ -412,43 +398,32 @@ const formatDate = (iso?: string) => {
   const d = new Date(iso)
   return d.toLocaleDateString('en-US', {
     month: 'short',
-    day: 'numeric',
-    year: 'numeric'
+    day: 'numeric'
   })
 }
 
 const handleExportCsv = () => {
-  if (!filteredLeads.value.length) {
-    toastMessage.value = 'No leads available to export.'
-    return
-  }
-
-  const headers = ['ID', 'Name', 'Email', 'Phone', 'Company', 'Lead Type', 'Requirements', 'Date', 'Time Slot', 'Status', 'Created At']
-  const rows = filteredLeads.value.map(l => [
-    `"${l.id}"`,
+  if (!leads.value.length) return
+  const headers = ['ID', 'Name', 'Email', 'Company', 'Phone', 'Type', 'Status', 'Date', 'TimeSlot', 'CreatedAt']
+  const rows = leads.value.map(l => [
+    l.id,
     `"${(l.name || '').replace(/"/g, '""')}"`,
-    `"${(l.email || '').replace(/"/g, '""')}"`,
-    `"${(l.phone || '').replace(/"/g, '""')}"`,
+    l.email,
     `"${(l.company || '').replace(/"/g, '""')}"`,
-    `"${(l.type || '').replace(/"/g, '""')}"`,
-    `"${(l.requirements || l.message || '').replace(/"/g, '""')}"`,
-    `"${(l.date || '').replace(/"/g, '""')}"`,
-    `"${(l.timeSlot || '').replace(/"/g, '""')}"`,
-    `"${(l.status || '').replace(/"/g, '""')}"`,
-    `"${(l.createdAt || '').replace(/"/g, '""')}"`
-  ].join(','))
-
-  const csvContent = [headers.join(','), ...rows].join('\r\n')
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `kavorax-demo-leads-${new Date().toISOString().split('T')[0]}.csv`
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
-  URL.revokeObjectURL(url)
-
-  toastMessage.value = `Exported ${filteredLeads.value.length} demo leads to CSV successfully.`
+    l.phone || '',
+    l.type,
+    l.status,
+    l.date || '',
+    l.timeSlot || '',
+    l.createdAt
+  ])
+  const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+  const encodedUri = encodeURI(csvContent)
+  const link = document.createElement('a')
+  link.setAttribute('href', encodedUri)
+  link.setAttribute('download', `kavorax_demo_leads_${new Date().toISOString().slice(0, 10)}.csv`)
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
 }
 </script>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ACT-201",
+    "action": "received enterprise demo request from",
+    "target": "Acme Federal Cloud Corp",
+    "user": "Inbound Portal",
+    "timeAgo": "14 minutes ago",
+    "type": "enquiry",
+    "timestamp": "2026-11-03T10:06:37.528Z"
+  },
+  {
+    "id": "ACT-200",
+    "action": "scheduled solution briefing with",
+    "target": "Apex Global Logistics Corp",
+    "user": "Platform Admin",
+    "timeAgo": "42 minutes ago",
+    "type": "solution",
+    "timestamp": "2026-11-03T09:38:37.528Z"
+  },
+  {
+    "id": "ACT-199",
+    "action": "updated SKU parameters on",
+    "target": "KavoraX Core Platform Engine",
+    "user": "Platform Admin",
+    "timeAgo": "2 hours ago",
+    "type": "product",
+    "timestamp": "2026-11-03T08:20:37.528Z"
+  },
+  {
+    "id": "ACT-198",
+    "action": "published updated content section on",
+    "target": "Homepage Hero & Telemetry Metrics",
+    "user": "Content Editor",
+    "timeAgo": "4 hours ago",
+    "type": "content",
+    "timestamp": "2026-11-03T06:20:37.528Z"
+  },
+  {
+    "id": "ACT-197",
+    "action": "verified PostgreSQL database synchronization for",
+    "target": "Production Telemetry Cluster",
+    "user": "System Monitor",
+    "timeAgo": "6 hours ago",
+    "type": "system",
+    "timestamp": "2026-11-03T04:20:37.528Z"
+  }
+]

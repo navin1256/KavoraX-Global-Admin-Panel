@@ -1,0 +1,106 @@
+[
+  {
+    "id": "sol-1",
+    "title": "Operations Platform",
+    "slug": "operations-platform",
+    "targetSector": "Core Operations",
+    "deploymentModel": "Multi-Region",
+    "status": "Active",
+    "lastModified": "2026-10-28",
+    "overview": "Engineered to streamline business workflows, eliminate operational friction, and coordinate mission-critical activities across distributed teams.",
+    "features": [
+      "Workflow automation",
+      "Cross-functional handoffs",
+      "Policy-governed task execution",
+      "Live telemetry monitoring"
+    ],
+    "benefits": [
+      "40% reduction in operational friction",
+      "Unified visibility across departments",
+      "Zero manual spreadsheet reconciliations"
+    ],
+    "associatedIndustries": [
+      "Supply Chain & Logistics",
+      "Retail & Enterprise Commerce"
+    ],
+    "imageUrl": "/images/architectural-workspace.webp"
+  },
+  {
+    "id": "sol-2",
+    "title": "Business Analytics & Intelligence",
+    "slug": "business-analytics",
+    "targetSector": "Intelligence & Reporting",
+    "deploymentModel": "Dedicated Cloud",
+    "status": "Active",
+    "lastModified": "2026-10-25",
+    "overview": "Unified telemetry aggregator turning unstructured distributed operational data into actionable executive insights with real-time dashboards.",
+    "features": [
+      "Automated trend forecasts",
+      "Custom KPI aggregation",
+      "Row-level access controls",
+      "Direct SQL & REST export"
+    ],
+    "benefits": [
+      "Real-time executive decision intelligence",
+      "Historical multi-year trend analysis",
+      "Proactive bottleneck discovery"
+    ],
+    "associatedIndustries": [
+      "Financial Services & FinTech",
+      "Healthcare & Life Sciences"
+    ],
+    "imageUrl": "/images/fintech-headquarters.webp"
+  },
+  {
+    "id": "sol-3",
+    "title": "Enterprise Connectivity & Integration",
+    "slug": "enterprise-connectivity",
+    "targetSector": "Infrastructure & APIs",
+    "deploymentModel": "Hybrid Edge",
+    "status": "Active",
+    "lastModified": "2026-10-20",
+    "overview": "Secure protocol bridge interconnecting legacy ERP systems, modern cloud pipelines, and distributed edge sensors into a cohesive data fabric.",
+    "features": [
+      "Sub-millisecond data routing",
+      "Built-in schema validation",
+      "High availability active-active clustering",
+      "Zero-trust mTLS encryption"
+    ],
+    "benefits": [
+      "Seamless migration from legacy monoliths",
+      "Elimination of point-to-point spaghetti code",
+      "Automated retry and dead-letter queues"
+    ],
+    "associatedIndustries": [
+      "Supply Chain & Logistics",
+      "Government & Public Infrastructure"
+    ],
+    "imageUrl": "/images/global-connectivity.webp"
+  },
+  {
+    "id": "sol-4",
+    "title": "Sovereign Cloud & Security Mesh",
+    "slug": "sovereign-cloud",
+    "targetSector": "Security & Compliance",
+    "deploymentModel": "On-Premises",
+    "status": "Active",
+    "lastModified": "2026-10-15",
+    "overview": "Isolated cryptographic enclave for highly regulated environments requiring full data residency, air-gapped support, and continuous auditability.",
+    "features": [
+      "Air-gapped operation support",
+      "Cryptographic hardware keys (HSM)",
+      "Automated audit trail generation",
+      "Sovereign data fencing"
+    ],
+    "benefits": [
+      "Guaranteed jurisdictional sovereignty",
+      "Exceeds SOC2 Type II & ISO 27001 requirements",
+      "Immutable non-repudiation records"
+    ],
+    "associatedIndustries": [
+      "Financial Services & FinTech",
+      "Government & Public Infrastructure"
+    ],
+    "imageUrl": "/images/tech-infrastructure.webp"
+  }
+]

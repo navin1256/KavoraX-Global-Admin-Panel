@@ -1,7 +1,7 @@
 <template>
   <span
     :class="[
-      'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium tracking-wide border',
+      'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border font-sans',
       variantClasses
     ]"
   >
@@ -33,16 +33,16 @@ const props = withDefaults(
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'success':
-      return 'bg-emerald-950/40 text-emerald-300 border-emerald-800/40'
+      return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
     case 'warning':
-      return 'bg-amber-950/40 text-amber-300 border-amber-800/40'
+      return 'bg-amber-500/10 text-amber-400 border-amber-500/20'
     case 'danger':
-      return 'bg-rose-950/40 text-rose-300 border-rose-800/40'
+      return 'bg-rose-500/10 text-rose-400 border-rose-500/20'
     case 'info':
-      return 'bg-sky-950/40 text-sky-300 border-sky-800/40'
+      return 'bg-sky-500/10 text-sky-400 border-sky-500/20'
     case 'neutral':
     default:
-      return 'bg-slate-800/50 text-slate-300 border-slate-700/60'
+      return 'bg-white/5 text-white/70 border-white/10'
   }
 })
 

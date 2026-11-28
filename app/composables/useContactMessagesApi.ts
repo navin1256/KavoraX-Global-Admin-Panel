@@ -44,6 +44,7 @@ export const useContactMessagesApi = () => {
     meta,
     isLoading,
     error,
-    fetchContactMessages
+    fetchContactMessages,
+    fetchMessages: fetchContactMessages
   }
 }

@@ -3,19 +3,19 @@
     <!-- Header -->
     <AdminPageHeader
       title="Pricing Plans"
-      description="Configure commercial tiers, feature entitlements, billing intervals, and currency models."
+      description="Manage commercial subscription tiers, feature entitlements, pricing models, and public billing visibility."
     >
       <template #badge>
-        <span class="text-xs font-mono text-slate-400 border border-slate-800 px-2 py-0.5 rounded bg-slate-900/60">
-          3 Commercial Tiers
+        <span class="text-xs font-mono text-white/70 border border-white/10 px-2.5 py-0.5 rounded-full bg-white/5 tabular-nums">
+          {{ plans.length }} Tiers Active
         </span>
       </template>
 
       <template #actions>
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-slate-950 transition-colors shadow-sm"
-          @click="showNotification('Custom contract tier builder ready for Phase 2 API integration.')"
+          class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#10b981] hover:bg-[#059669] text-[#07070b] transition-colors shadow-[0_2px_10px_rgba(16,185,129,0.25)]"
+          @click="openAddModal"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>New Plan Tier</span>
@@ -23,189 +23,238 @@
       </template>
     </AdminPageHeader>
 
-    <!-- Notification Toast -->
-    <div
-      v-if="actionNotice"
-      class="p-3 rounded-md border border-emerald-800/60 bg-emerald-950/40 text-xs text-emerald-300 flex items-center justify-between"
-    >
-      <div class="flex items-center gap-2">
-        <CheckCircle2 class="w-4 h-4 text-emerald-400 flex-shrink-0" />
-        <span>{{ actionNotice }}</span>
-      </div>
-      <button
-        type="button"
-        class="text-emerald-400 hover:text-emerald-200"
-        @click="actionNotice = ''"
-      >
-        <X class="w-4 h-4" />
-      </button>
-    </div>
-
-    <!-- Pricing Tiers Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <!-- Pricing Tiers List / Tier Breakdown (Replaced identical clones with clean structured layout) -->
+    <div class="space-y-4 font-sans">
       <div
-        v-for="plan in samplePlans"
+        v-for="plan in plans"
         :key="plan.id"
-        class="rounded-lg border border-border bg-[#0f161f] p-5 flex flex-col justify-between hover:border-slate-700/80 transition-colors"
+        :class="[
+          'rounded-2xl border bg-[#0c141e] p-5 transition-colors',
+          plan.badge === 'Most Popular' ? 'border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.05)]' : 'border-white/[0.08]'
+        ]"
       >
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
-              {{ plan.name }}
-            </span>
-            <AdminBadge
-              :variant="plan.badge === 'Most Popular' ? 'success' : 'neutral'"
-              :label="plan.badge || plan.status"
-            />
-          </div>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <!-- Left: Plan Identity & Price -->
+          <div class="lg:w-72 shrink-0">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-base font-semibold text-white tracking-tight">
+                {{ plan.name }}
+              </span>
+              <span
+                v-if="plan.badge"
+                :class="[
+                  'text-[10px] font-mono px-2 py-0.5 rounded-full border',
+                  plan.badge === 'Most Popular'
+                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25'
+                    : 'bg-white/5 text-white/70 border-white/10'
+                ]"
+              >
+                {{ plan.badge }}
+              </span>
+            </div>
 
-          <div class="my-3">
-            <div class="flex items-baseline gap-1">
-              <span class="text-3xl font-semibold text-white tracking-tight">{{ plan.price }}</span>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span class="text-2xl sm:text-3xl font-bold text-white tracking-tight tabular-nums font-heading">
+                {{ plan.price }}
+              </span>
               <span class="text-xs text-slate-400 font-mono">{{ plan.interval }}</span>
             </div>
-            <p class="text-xs text-slate-400 mt-1 leading-snug">
+
+            <p class="text-xs text-white/60 mt-1.5 leading-relaxed">
               {{ plan.tagline }}
             </p>
+
+            <span class="inline-block mt-2 text-[11px] font-mono text-slate-400">
+              Target: {{ plan.targetAudience }}
+            </span>
           </div>
 
-          <div class="py-3 border-t border-border/70 space-y-2 text-xs">
-            <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
-              Entitlements & SLAs:
-            </div>
-            <ul class="space-y-1.5 text-slate-300">
-              <li
+          <!-- Middle: Included Entitlements & Features -->
+          <div class="flex-1 lg:border-l lg:border-white/[0.08] lg:pl-6 py-1">
+            <span class="text-xs font-medium text-white/50 block mb-2.5">
+              Entitlements & Included Modules:
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+              <div
                 v-for="(feature, idx) in plan.features"
                 :key="idx"
                 class="flex items-start gap-2"
               >
-                <Check class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span>{{ feature }}</span>
-              </li>
-            </ul>
+                <Check class="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                <span class="leading-snug">{{ feature }}</span>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="pt-4 border-t border-border/70 flex items-center justify-between">
-          <span class="text-[11px] font-mono text-slate-400">{{ plan.targetAudience }}</span>
-          <button
-            type="button"
-            class="px-2.5 py-1 rounded text-xs border border-border hover:bg-slate-900 text-slate-200 transition-colors"
-            @click="showNotification(`Plan parameters for ${plan.name} opened for configuration.`)"
-          >
-            Configure
-          </button>
+          <!-- Right: Actions -->
+          <div class="flex items-center lg:flex-col justify-end gap-2 lg:w-36 shrink-0 lg:border-l lg:border-white/[0.08] lg:pl-6 pt-3 lg:pt-0 border-t border-white/[0.08] lg:border-t-0">
+            <button
+              type="button"
+              class="w-full px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-white/5 hover:bg-white/10 text-white transition-colors"
+              @click="openEditModal(plan)"
+            >
+              Configure Tier
+            </button>
+            <button
+              type="button"
+              class="px-2 py-1.5 rounded-lg text-xs text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+              title="Delete Plan"
+              @click="confirmDelete(plan)"
+            >
+              <Trash2 class="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Future Plan Editing Form Sections -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <AdminSectionCard
-        title="Commercial Billing Rules"
-        description="Global parameters for invoice schedules and credit limits"
+    <!-- Plan Edit / Add Modal Dialog -->
+    <Teleport to="body">
+      <div
+        v-if="isModalOpen"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 font-sans"
+        role="dialog"
+        aria-modal="true"
       >
-        <div class="space-y-4 text-xs">
-          <div>
-            <label class="block text-slate-300 font-medium mb-1">Standard Billing Interval</label>
-            <select class="w-full px-3 py-2 rounded bg-[#080c10] border border-border text-slate-300 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
-              <option>Annual Pre-Paid (15% Corporate Discount)</option>
-              <option>Quarterly Invoiced (Net 30)</option>
-              <option>Monthly Subscription</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-slate-300 font-medium mb-1">Supported Billing Currencies</label>
-            <div class="grid grid-cols-3 gap-2">
-              <label class="flex items-center gap-2 p-2 rounded bg-[#080c10] border border-border text-slate-300 cursor-pointer">
-                <input type="checkbox" checked class="rounded border-border text-emerald-500 focus:ring-emerald-500" />
-                <span>USD ($)</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded bg-[#080c10] border border-border text-slate-300 cursor-pointer">
-                <input type="checkbox" checked class="rounded border-border text-emerald-500 focus:ring-emerald-500" />
-                <span>EUR (€)</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded bg-[#080c10] border border-border text-slate-300 cursor-pointer">
-                <input type="checkbox" checked class="rounded border-border text-emerald-500 focus:ring-emerald-500" />
-                <span>GBP (£)</span>
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-slate-300 font-medium mb-1">Compute Overage Policy</label>
-            <input
-              type="text"
-              value="$0.045 per vCPU/hour burst rate"
-              class="w-full px-3 py-2 rounded bg-[#080c10] border border-border text-slate-300 text-xs font-mono focus:ring-1 focus:ring-emerald-500 focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <template #footer>
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[11px] text-slate-400">Sample rules preview — no live DB save</span>
+        <div class="w-full max-w-lg rounded-2xl border border-white/[0.08] bg-[#0c141e] p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+            <h3 class="text-base font-semibold text-white tracking-tight font-sans">
+              {{ editingId ? 'Configure Pricing Tier' : 'Add New Pricing Tier' }}
+            </h3>
             <button
               type="button"
-              class="px-3 py-1 rounded text-xs bg-slate-800 text-slate-300 hover:text-white"
-              @click="showNotification('Simulated save: Parameters stored in local memory.')"
+              class="text-slate-400 hover:text-white p-1 rounded-md hover:bg-white/5 transition-colors"
+              @click="closeModal"
             >
-              Save Draft Rules
+              <X class="w-4 h-4" />
             </button>
           </div>
-        </template>
-      </AdminSectionCard>
 
-      <AdminSectionCard
-        title="Custom Enterprise Contract Workflow"
-        description="Configuration checklist for bespoke sovereign proposals"
-      >
-        <div class="space-y-3 text-xs text-slate-300">
-          <div class="p-3 rounded bg-slate-900/60 border border-border flex items-start gap-2.5">
-            <Check class="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <div>
-              <p class="font-medium text-white">Custom SLA Addenda</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">Automates 99.999% uptime guarantee with financial penalty caps.</p>
-            </div>
-          </div>
+          <form class="space-y-4 text-xs" @submit.prevent="handleSavePlan">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-300 font-medium mb-1">Tier Name</label>
+                <input
+                  v-model="planForm.name"
+                  required
+                  type="text"
+                  placeholder="e.g. Enterprise Foundation"
+                  class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+                />
+              </div>
 
-          <div class="p-3 rounded bg-slate-900/60 border border-border flex items-start gap-2.5">
-            <Check class="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <div>
-              <p class="font-medium text-white">Air-Gapped Node Deployment</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">Calculates on-premises appliance logistics and hardware HSM keys.</p>
+              <div>
+                <label class="block text-slate-300 font-medium mb-1">Badge Tag</label>
+                <input
+                  v-model="planForm.badge"
+                  type="text"
+                  placeholder="e.g. Most Popular"
+                  class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+                />
+              </div>
             </div>
-          </div>
 
-          <div class="p-3 rounded bg-slate-900/60 border border-border flex items-start gap-2.5">
-            <Check class="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <div>
-              <p class="font-medium text-white">Dedicated Enterprise Solutions Architect</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">Pairs inbound RFPs directly with senior technical lead assignment.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-300 font-medium mb-1">Price Label</label>
+                <input
+                  v-model="planForm.price"
+                  required
+                  type="text"
+                  placeholder="e.g. $4,500"
+                  class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+                />
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-medium mb-1">Billing Interval</label>
+                <input
+                  v-model="planForm.interval"
+                  required
+                  type="text"
+                  placeholder="e.g. / month"
+                  class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+                />
+              </div>
             </div>
-          </div>
+
+            <div>
+              <label class="block text-slate-300 font-medium mb-1">Tagline</label>
+              <input
+                v-model="planForm.tagline"
+                required
+                type="text"
+                placeholder="e.g. Dedicated cloud compute with SLA guarantee"
+                class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+              />
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-medium mb-1">Target Audience</label>
+              <input
+                v-model="planForm.targetAudience"
+                required
+                type="text"
+                placeholder="e.g. Scaling enterprise teams & fintech platforms"
+                class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+              />
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-medium mb-1">Entitlements (One per line)</label>
+              <textarea
+                v-model="featuresText"
+                rows="4"
+                placeholder="Sub-millisecond API Gateway&#10;Up to 50 Autonomous Agents&#10;99.99% Availability SLA"
+                class="w-full px-3 py-2 rounded-lg bg-[#07070b] border border-white/10 text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/60"
+              />
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-white/[0.08]">
+              <button
+                type="button"
+                class="px-3.5 py-2 rounded-lg text-xs border border-white/10 hover:bg-white/5 text-slate-300 transition-colors"
+                @click="closeModal"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#10b981] hover:bg-[#059669] text-[#07070b] transition-colors shadow-[0_2px_8px_rgba(16,185,129,0.2)]"
+              >
+                {{ editingId ? 'Update Tier' : 'Save Tier' }}
+              </button>
+            </div>
+          </form>
         </div>
+      </div>
+    </Teleport>
 
-        <template #footer>
-          <span class="text-[11px] text-slate-400 italic">Connected to Inbound Enterprise RFP Routing</span>
-        </template>
-      </AdminSectionCard>
-    </div>
+    <!-- Delete Confirmation Dialog -->
+    <AdminConfirmDialog
+      :is-open="isDeleteDialogOpen"
+      title="Delete Plan Tier"
+      :message="`Are you sure you want to delete '${itemToDelete?.name}'?`"
+      confirm-text="Delete Plan"
+      :is-destructive="true"
+      @confirm="handleExecuteDelete"
+      @cancel="isDeleteDialogOpen = false"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import {
-  Check,
   Plus,
-  CheckCircle2,
+  Check,
+  Trash2,
   X
 } from 'lucide-vue-next'
 import AdminPageHeader from '~/components/admin/layout/AdminPageHeader.vue'
-import AdminBadge from '~/components/admin/shared/AdminBadge.vue'
-import AdminSectionCard from '~/components/admin/shared/AdminSectionCard.vue'
+import AdminConfirmDialog from '~/components/admin/shared/AdminConfirmDialog.vue'
+import { usePricingApi } from '~/composables/usePricingApi'
+import { useAdminToast } from '~/composables/useAdminToast'
 import type { PricingPlan } from '~/types/admin'
 
 definePageMeta({
@@ -216,67 +265,98 @@ useHead({
   title: 'Pricing Plans — KavoraX Global Admin'
 })
 
-const actionNotice = ref('')
+const { plans, fetchPlans, createPlan, updatePlan, deletePlan } = usePricingApi()
+const toast = useAdminToast()
 
-const showNotification = (msg: string) => {
-  actionNotice.value = msg
-  setTimeout(() => {
-    if (actionNotice.value === msg) {
-      actionNotice.value = ''
-    }
-  }, 4500)
+const isModalOpen = ref(false)
+const editingId = ref<string | null>(null)
+const planForm = ref<Partial<PricingPlan>>({
+  name: '',
+  price: '',
+  interval: '',
+  tagline: '',
+  badge: '',
+  targetAudience: '',
+  status: 'Active'
+})
+const featuresText = ref('')
+
+const isDeleteDialogOpen = ref(false)
+const itemToDelete = ref<PricingPlan | null>(null)
+
+onMounted(async () => {
+  await fetchPlans()
+})
+
+const openAddModal = () => {
+  editingId.value = null
+  planForm.value = {
+    name: '',
+    price: '',
+    interval: '/ month',
+    tagline: '',
+    badge: '',
+    targetAudience: '',
+    status: 'Active'
+  }
+  featuresText.value = ''
+  isModalOpen.value = true
 }
 
-const samplePlans: PricingPlan[] = [
-  {
-    id: 'plan-starter',
-    name: 'Growth Enterprise',
-    tagline: 'Core orchestration for growing technology teams.',
-    price: '$4,500',
-    interval: '/mo billed annually',
-    targetAudience: 'Mid-Market Scale',
-    features: [
-      'Up to 10 Managed Core Clusters',
-      '99.9% Uptime Guarantee',
-      'Standard 8x5 Technical Support',
-      'Multi-Region Data Replication',
-      'Automated SOC2 Compliance Export'
-    ],
-    status: 'Active'
-  },
-  {
-    id: 'plan-enterprise',
-    name: 'Mission Critical',
-    tagline: 'High-throughput private mesh for global organizations.',
-    badge: 'Most Popular',
-    price: '$14,200',
-    interval: '/mo billed annually',
-    targetAudience: 'Global 2000 Enterprises',
-    features: [
-      'Unlimited Managed Compute Clusters',
-      '99.99% Financial Uptime Guarantee',
-      '24/7/365 Dedicated SRE Hotline',
-      'Zero-Trust Network Perimeter',
-      'Custom Role-Based Access Controls',
-      'Dedicated Solution Architect (10h/mo)'
-    ],
-    status: 'Active'
-  },
-  {
-    id: 'plan-sovereign',
-    name: 'Sovereign Custom',
-    tagline: 'Dedicated air-gapped deployments for government & banking.',
-    price: 'Custom',
-    interval: 'annual contract',
-    targetAudience: 'Federal, Defense & Banking',
-    features: [
-      'On-Premises Air-Gapped Appliances',
-      'Custom FedRAMP & DoD IL6 Enclaves',
-      'Hardware Security Module (HSM) Keys',
-      'Custom Data Residency Guarantees',
-      'Dedicated On-Site Engineering Support'
-    ],
-    status: 'Custom Only'
+const openEditModal = (plan: PricingPlan) => {
+  editingId.value = plan.id
+  planForm.value = { ...plan }
+  featuresText.value = (plan.features || []).join('\n')
+  isModalOpen.value = true
+}
+
+const closeModal = () => {
+  isModalOpen.value = false
+  editingId.value = null
+}
+
+const handleSavePlan = async () => {
+  const parsedFeatures = featuresText.value
+    .split('\n')
+    .map(f => f.trim())
+    .filter(Boolean)
+
+  try {
+    if (editingId.value) {
+      await updatePlan({
+        ...planForm.value,
+        id: editingId.value,
+        features: parsedFeatures
+      } as PricingPlan)
+      toast.success('Pricing plan updated successfully.')
+    } else {
+      await createPlan({
+        ...planForm.value,
+        features: parsedFeatures
+      })
+      toast.success('Pricing plan created successfully.')
+    }
+    closeModal()
+  } catch (err: any) {
+    toast.error(err.message || 'Failed to save pricing plan.')
   }
-]
+}
+
+const confirmDelete = (plan: PricingPlan) => {
+  itemToDelete.value = plan
+  isDeleteDialogOpen.value = true
+}
+
+const handleExecuteDelete = async () => {
+  if (!itemToDelete.value) return
+  try {
+    await deletePlan(itemToDelete.value.id)
+    toast.success(`Plan '${itemToDelete.value.name}' deleted.`)
+  } catch (err: any) {
+    toast.error('Failed to delete pricing plan.')
+  } finally {
+    isDeleteDialogOpen.value = false
+    itemToDelete.value = null
+  }
+}
 </script>

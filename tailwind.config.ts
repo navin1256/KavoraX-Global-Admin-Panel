@@ -70,10 +70,12 @@ export default {
           subtle: 'rgba(16, 185, 129, 0.08)'
         },
         canvas: {
-          DEFAULT: '#0b0f14',
-          secondary: '#080c10',
-          card: '#0f161f',
-          surface: '#121a24'
+          DEFAULT: '#070D10',
+          secondary: '#0C131D',
+          card: '#0C131D',
+          surface: '#0F1722',
+          elevated: '#141F2E',
+          border: '#1B2735'
         }
       },
       borderRadius: {
@@ -83,9 +85,6 @@ export default {
         sm: 'calc(var(--radius) - 4px)'
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        heading: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: [
           'Inter',
           'system-ui',
@@ -95,12 +94,23 @@ export default {
           'Roboto',
           'sans-serif'
         ],
-        condensed: [
-          '"Roboto Condensed"',
-          '"Arial Narrow"',
-          'sans-serif'
+        heading: [
+          'Fraunces',
+          'Georgia',
+          'serif'
+        ],
+        display: [
+          'Fraunces',
+          'Georgia',
+          'serif'
+        ],
+        serif: [
+          'Fraunces',
+          'Georgia',
+          'serif'
         ],
         mono: [
+          'JetBrains Mono',
           'ui-monospace',
           'SFMono-Regular',
           'Menlo',

@@ -1,5 +1,5 @@
 <template>
-  <nav aria-label="Breadcrumb" class="flex items-center text-xs text-slate-400">
+  <nav aria-label="Breadcrumb" class="flex items-center text-[13px] text-slate-400 font-sans">
     <ol class="inline-flex items-center space-x-1.5 sm:space-x-2">
       <li class="inline-flex items-center">
         <NuxtLink
