@@ -83,11 +83,6 @@ export const useAdminNav = () => {
           name: 'Settings',
           to: '/admin/settings',
           icon: 'Settings'
-        },
-        {
-          name: 'Help / Docs',
-          to: '/admin/settings',
-          icon: 'HelpCircle'
         }
       ]
     }

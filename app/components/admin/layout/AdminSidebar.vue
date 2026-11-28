@@ -124,7 +124,6 @@ import {
   FileText,
   Image,
   Settings,
-  HelpCircle,
   LogOut,
   X
 } from 'lucide-vue-next'
@@ -167,8 +166,7 @@ const resolveIcon = (iconName: string) => {
     Mail,
     FileText,
     Image,
-    Settings,
-    HelpCircle
+    Settings
   }
   return iconMap[iconName] || LayoutDashboard
 }
