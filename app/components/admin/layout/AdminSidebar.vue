@@ -93,8 +93,8 @@
       </div>
     </nav>
 
-    <!-- Bottom Actions: Sign Out & System Context -->
-    <div class="p-3.5 border-t border-white/10 bg-[#07070b]/50 shrink-0 mt-auto space-y-2.5">
+    <!-- Bottom Actions: Sign Out -->
+    <div class="p-3.5 border-t border-white/10 bg-[#07070b]/50 shrink-0 mt-auto">
       <!-- Clean Sign Out Action Button -->
       <button
         type="button"
@@ -107,15 +107,6 @@
         </span>
         <span class="text-[10px] text-slate-500 font-mono">End Session</span>
       </button>
-
-      <!-- System Context Badge -->
-      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#0c141e] border border-white/10">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
-          <span class="text-xs font-medium text-slate-300">System Online</span>
-        </div>
-        <span class="text-[11px] text-emerald-400 font-mono font-semibold">v1.0</span>
-      </div>
     </div>
   </aside>
 </template>

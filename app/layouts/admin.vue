@@ -39,14 +39,6 @@
         <div class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <slot />
         </div>
-
-        <!-- Minimal Admin Footer -->
-        <footer class="mt-auto border-t border-white/10 py-4 px-6 text-center text-xs text-slate-400 bg-[#0b0f14]/80 shrink-0">
-          <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span class="text-slate-400">KavoraX Global Private Limited — Enterprise Management Console</span>
-            <span class="text-xs text-slate-400 font-mono">Enterprise SaaS · Nuxt 4 · Spring Boot</span>
-          </div>
-        </footer>
       </main>
     </div>
 
