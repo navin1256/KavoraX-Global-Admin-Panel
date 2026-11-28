@@ -59,20 +59,6 @@
         <span class="w-2 h-2 rounded-full bg-emerald-400 absolute top-2 right-2 ring-2 ring-[#0c141e]" />
       </button>
 
-      <!-- Action: View Public Site pill button -->
-      <a
-        href="http://localhost:3001"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/10 bg-[#0c141e] text-xs font-medium text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
-        title="Open Live Public Website"
-      >
-        <ExternalLink class="w-3.5 h-3.5 text-slate-400" />
-        <span>Public Site</span>
-      </a>
-
-      <div class="h-5 w-px bg-white/10 hidden sm:block" />
-
       <!-- Admin Profile Pill: admin@kavorax.com / Admin + quick controls -->
       <div class="flex items-center gap-2.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#0c141e] border border-white/10 shadow-sm">
         <div class="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-xs font-semibold text-emerald-300 font-mono flex-shrink-0">
@@ -103,7 +89,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Menu, Search, Bell, ExternalLink, LogOut } from 'lucide-vue-next'
+import { Menu, Search, Bell, LogOut } from 'lucide-vue-next'
 import { useAdminNav } from '~/composables/useAdminNav'
 import { useAuth } from '~/composables/useAuth'
 

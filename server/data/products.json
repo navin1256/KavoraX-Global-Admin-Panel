@@ -74,8 +74,8 @@
     "code": "KX-EDG-02",
     "category": "AI Infrastructure",
     "tier": "Enterprise",
-    "status": "Draft",
-    "updatedAt": "2026-10-18",
+    "status": "Active",
+    "updatedAt": "2026-11-28",
     "description": "Edge distributed agent coordination network for localized autonomous operations.",
     "features": [
       "Offline edge sync",
